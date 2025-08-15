@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Mie Ayam</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom right, red, yellow);
+        padding: 10px;
+        color: #222;
+        margin: 0;
+    }
+    #waktu {
+        font-size: 2em;
+        font-weight: bold;
+        color: white;
+        text-shadow: 2px 2px 5px black;
+        margin-bottom: 5px;
+    }
+    marquee {
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 3px black;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+    .menu {
+        text-align: left;
+        background: #fff;
+        padding: 15px;
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        transform: perspective(1000px) rotateX(2deg);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        margin-top: 10px;
+        width: 100%;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .menu:hover {
+        transform: perspective(1000px) rotateX(0deg) scale(1.02);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+    .menu-item {
+        margin-bottom: 10px;
+        font-size: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .menu-item label {
+        flex: 1;
+    }
+    input[type="number"] {
+        width: 50px;
+    }
+    input[type="text"] {
+        width: 90%;
+        max-width: 400px;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    #hasil {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #333;
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 5px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    button {
+        background: green;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 10px;
+        width: 90%;
+        max-width: 400px;
+    }
+    button:hover {
+        background: darkgreen;
+    }
+</style>
+</head>
+<body>
+
+<div id="waktu"></div>
+
+<marquee>Selamat Datang di Warung Kami</marquee>
+
+<img src="https://uploads.onecompiler.io/42zhsvrkh/43tqq8yry/Screenshot_20250815_064804_Chrome.jpg" alt="Foto Warung">
+
+<h3>Data Pemesan</h3>
+<input type="text" id="nama" placeholder="Nama" required><br><br>
+<input type="text" id="alamat" placeholder="Alamat" required><br><br>
+
+<h3>Menu Makanan</h3>
+<div class="menu" id="menu-list">
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Mie Pangsit" data-harga="7000"> Mie Pangsit (7k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Mie Ayam Original" data-harga="8000"> Mie Ayam Original (8k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Mie Ayam Ceker" data-harga="10000"> Mie Ayam Ceker (10k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Mie Ayam Bakso" data-harga="10000"> Mie Ayam Bakso (10k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Es Teh" data-harga="3000"> Es Teh (3k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Teh Hangat" data-harga="3000"> Teh Hangat (3k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Es Pop Ice" data-harga="3000"> Es Pop Ice (3k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+    <div class="menu-item">
+        <label><input type="checkbox" class="item" data-nama="Es Jeruk" data-harga="3000"> Es Jeruk (3k)</label>
+        <input type="number" min="1" value="1" class="porsi" disabled>
+    </div>
+</div>
+
+<div id="hasil"></div>
+
+<br>
+<button id="pesanBtn">Pesan via WhatsApp</button>
+
+<script>
+// Jam real-time GMT+7
+function updateWaktu() {
+    let now = new Date();
+    let utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    let pasuruanTime = new Date(utc + (7 * 3600000));
+    document.getElementById("waktu").innerText = pasuruanTime.toLocaleTimeString('id-ID');
+}
+setInterval(updateWaktu, 1000);
+updateWaktu();
+
+// Aktifkan input porsi saat checkbox dicentang
+document.querySelectorAll(".item").forEach((checkbox, index) => {
+    checkbox.addEventListener("change", function() {
+        let porsiInput = document.querySelectorAll(".porsi")[index];
+        porsiInput.disabled = !this.checked;
+        updateHasil();
+    });
+});
+
+// Update hasil pesanan
+document.querySelectorAll(".porsi").forEach((input) => {
+    input.addEventListener("input", updateHasil);
+});
+
+let totalGlobal = 0;
+function updateHasil() {
+    let hasilText = "Pesanan Anda:\n";
+    totalGlobal = 0;
+    document.querySelectorAll(".item").forEach((item, index) => {
+        if (item.checked) {
+            let nama = item.dataset.nama;
+            let harga = parseInt(item.dataset.harga);
+            let porsi = parseInt(document.querySelectorAll(".porsi")[index].value);
+            hasilText += `${nama} x${porsi} = Rp${harga * porsi}\n`;
+            totalGlobal += harga * porsi;
+        }
+    });
+    hasilText += `Total: Rp${totalGlobal}`;
+    document.getElementById("hasil").innerText = hasilText;
+}
+
+// Kirim ke WhatsApp
+document.getElementById("pesanBtn").addEventListener("click", function() {
+    let nama = document.getElementById("nama").value.trim();
+    let alamat = document.getElementById("alamat").value.trim();
+    if (!nama || !alamat) {
+        alert("Harap isi nama dan alamat!");
+        return;
+    }
+
+    let pesan = `Halo, saya ingin memesan:\n`;
+    document.querySelectorAll(".item").forEach((item, index) => {
+        if (item.checked) {
+            let namaMenu = item.dataset.nama;
+            let porsi = document.querySelectorAll(".porsi")[index].value;
+            pesan += `${namaMenu} x${porsi}\n`;
+        }
+    });
+    pesan += `\nTotal Harga: Rp${totalGlobal}`;
+    pesan += `\n\nNama: ${nama}\nAlamat: ${alamat}`;
+    let url = `https://wa.me/6285649807975?text=${encodeURIComponent(pesan)}`;
+    window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
